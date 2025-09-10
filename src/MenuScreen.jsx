@@ -6,6 +6,8 @@ import {
   TextInput,
   Text,
   TouchableOpacity,
+  ScrollView,
+  Image,
 } from "react-native";
 import DishCard from "./DishCard";
 import data from "./data.json";
@@ -22,17 +24,22 @@ export default function MenuScreen({ navigation }) {
   const categories = ["STARTERS", "MAIN COURSE", "DESSERT", "SIDES"];
 
   const toggleSelect = (id) => {
-    setDishes((prev) =>
-      prev.map((d) =>
+    setDishes((prev) => {
+      const newDishes = prev.map((d) =>
         d.id === id ? { ...d, selected: !d.selected } : d
-      )
-    );
+      );
+      return newDishes;
+    });
   };
 
   const getSelectedCount = (category) =>
     dishes.filter((d) => d.mealType === category && d.selected).length;
 
   const totalSelected = dishes.filter((d) => d.selected).length;
+
+  const clearSelections = () => {
+    setDishes(dishes.map((d) => ({ ...d, selected: false })));
+  };
 
   useEffect(() => {
     let results = dishes;
@@ -56,103 +63,152 @@ export default function MenuScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {/* Search Box */}
-      <TextInput
-        style={styles.searchBox}
-        placeholder="Search dishes..."
-        value={searchQuery}
-        onChangeText={setSearchQuery}
-      />
-
-      {/* Category Buttons */}
-      <View style={styles.categoriesContainer}>
-        {categories.map((cat) => {
-          const count = getSelectedCount(cat);
-          const isSelected = selectedCategory === cat;
-          return (
-            <TouchableOpacity
-              key={cat}
-              style={[
-                styles.categoryBtn,
-                isSelected && styles.categorySelected,
-              ]}
-              onPress={() =>
-                setSelectedCategory(isSelected ? "" : cat)
-              }
-            >
-              <Text
-                style={[
-                  styles.categoryText,
-                  isSelected && styles.categoryTextSelected,
-                ]}
-              >
-                {cat}
-              </Text>
-              <View style={styles.countBadge}>
-                <Text style={styles.countText}>{count}</Text>
-              </View>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
-
-      {/* Veg / Non-Veg Toggle */}
-      <View style={styles.toggleContainer}>
-        {["VEG", "NONVEG"].map((type) => (
-          <TouchableOpacity
-            key={type}
-            style={[
-              styles.toggleBtn,
-              vegNonVegFilter === type && styles.toggleSelected,
-            ]}
-            onPress={() =>
-              setVegNonVegFilter(
-                vegNonVegFilter === type ? "" : type
-              )
-            }
-          >
-            <Text
-              style={
-                vegNonVegFilter === type
-                  ? styles.toggleTextSelected
-                  : styles.toggleText
-              }
-            >
-              {type === "VEG" ? "VEG" : "NON-VEG"}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </View>
-
-      {/* Dish List */}
-      {filteredDishes.length === 0 ? (
-        <View style={styles.notFoundContainer}>
-          <Text style={styles.notFound}>Not Found</Text>
-        </View>
-      ) : (
-        <FlatList
-          data={filteredDishes}
-          keyExtractor={(item) => item.id.toString()}
-          renderItem={({ item }) => (
-            <DishCard
-              dish={item}
-              onToggleSelect={() => toggleSelect(item.id)}
-              onPressIngredient={() => navigation.navigate("Ingredient", { dish: item })}
+      {/* Main Content */}
+      <View style={styles.content}>
+        {/* Search Bar */}
+        <View style={styles.searchContainer}>
+          <View style={styles.searchInputContainer}>
+            <TextInput
+              style={styles.searchBox}
+              placeholder="Search dish for your party......"
+              value={searchQuery}
+              onChangeText={setSearchQuery}
             />
-          )}
-          contentContainerStyle={styles.list}
-          extraData={dishes}
-        />
-      )}
+            <Image
+              source={{ uri: "https://via.placeholder.com/20" }}
+              style={styles.searchIcon}
+            />
+          </View>
+        </View>
+
+        {/* Categories */}
+        <View style={styles.categoryContainer}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.categoriesContent}
+          >
+            {categories.map((cat) => {
+              const count = getSelectedCount(cat);
+              const isSelected = selectedCategory === cat;
+              return (
+                <TouchableOpacity
+                  key={cat}
+                  style={[
+                    styles.categoryBtn,
+                    isSelected && styles.categorySelected,
+                  ]}
+                  onPress={() => setSelectedCategory(isSelected ? "" : cat)}
+                >
+                  <View style={styles.categoryContent}>
+                    <Text
+                      style={[
+                        styles.categoryText,
+                        isSelected && styles.categoryTextSelected,
+                      ]}
+                    >
+                      {cat}
+                    </Text>
+                    {count > 0 && (
+                      <View style={styles.countBadge}>
+                        <Text style={styles.countText}>{count}</Text>
+                      </View>
+                    )}
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </ScrollView>
+        </View>
+
+        {/* Veg/Non-Veg Toggle */}
+        <View style={styles.toggleContainer}>
+          <Text style={styles.toggleLabel}>
+            {selectedCategory
+              ? `${selectedCategory} Selected (${getSelectedCount(
+                  selectedCategory
+                )})`
+              : `Categories Selected (${totalSelected})`}
+          </Text>
+          <View style={styles.toggleButtons}>
+            {["VEG", "NONVEG"].map((type) => (
+              <TouchableOpacity
+                key={type}
+                style={[
+                  styles.toggleBtn,
+                  vegNonVegFilter === type && [
+                    styles.toggleSelected,
+                    { backgroundColor: type === "VEG" ? "#4CAF50" : "#FF5252" },
+                  ],
+                ]}
+                onPress={() =>
+                  setVegNonVegFilter(vegNonVegFilter === type ? "" : type)
+                }
+              >
+                <View
+                  style={[
+                    styles.toggleCircle,
+                    vegNonVegFilter === type && styles.toggleCircleActive,
+                  ]}
+                />
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+
+        {/* Clear Selections */}
+        {totalSelected > 0 && (
+          <View style={styles.clearContainer}>
+            <TouchableOpacity
+              style={styles.clearBtn}
+              onPress={clearSelections}
+            >
+              <Text style={styles.clearText}>Clear All Selections</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
+        {/* Dish List */}
+        {filteredDishes.length === 0 ? (
+          <View style={styles.notFoundContainer}>
+            <Text style={styles.notFound}>
+              {searchQuery || selectedCategory || vegNonVegFilter
+                ? "No dishes match your filters"
+                : "No dishes available"}
+            </Text>
+          </View>
+        ) : (
+          <FlatList
+            data={filteredDishes}
+            keyExtractor={(item) => item.id.toString()}
+            renderItem={({ item }) => (
+              <DishCard
+                dish={item}
+                onToggleSelect={() => toggleSelect(item.id)}
+                onPressIngredient={() =>
+                  navigation.navigate("Ingredient", { dish: item })
+                }
+              />
+            )}
+            contentContainerStyle={styles.list}
+          />
+        )}
+      </View>
 
       {/* Footer */}
       <View style={styles.footer}>
         <Text style={styles.footerText}>
-          Total dish selected : {totalSelected}
+          Total Dish Selected: {totalSelected}
         </Text>
         <TouchableOpacity
           style={styles.continueBtn}
-          onPress={() => console.log("Continue pressed")}
+          onPress={() =>
+            totalSelected > 0
+              ? navigation.navigate("Checkout", {
+                  selectedDishes: dishes.filter((d) => d.selected),
+                })
+              : alert("Please select at least one dish")
+          }
         >
           <Text style={styles.continueText}>Continue</Text>
         </TouchableOpacity>
@@ -162,120 +218,122 @@ export default function MenuScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { backgroundColor: "#fff", flex: 1 },
+  container: { flex: 1, backgroundColor: "#fff" },
+  content: { flex: 1 },
 
-  // Search Box
-  searchBox: {
-    margin: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 10,
+  // Search
+  searchContainer: {
+    margin: 8,
+    backgroundColor: "#f8f9fa",
+    borderRadius: 12,
+  },
+  searchInputContainer: {
+    flexDirection: "row",
+    alignItems: "center",
     borderWidth: 1,
     borderColor: "#ccc",
-    fontSize: 14,
+    borderRadius: 12,
+    backgroundColor: "#fff",
+    height: 48,
+    paddingHorizontal: 8,
   },
+  searchBox: { flex: 1, fontSize: 14, paddingLeft: 8 },
+  searchIcon: { width: 20, height: 20, tintColor: "#999" },
 
-  // Category Buttons
-  categoriesContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingHorizontal: 12,
-    marginBottom: 12,
-  },
+  // Categories
+  categoryContainer: { marginBottom: 4 },
+  categoriesContent: { paddingHorizontal: 8 },
   categoryBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    backgroundColor: "#f5f5f5",
-    borderRadius: 25,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: "#fff",
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#ddd",
-    marginRight: 10,
-    minWidth: 110,
+    borderColor: "#ADADAD",
+    marginRight: 8,
+    minWidth: 90,
+    alignItems: "center",
   },
-  categorySelected: {
-    backgroundColor: "#e0f2ff",
-    borderColor: "#1a73e8",
-  },
-  categoryText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#555",
-    flexShrink: 1,
-  },
-  categoryTextSelected: { color: "#1a73e8" },
+  categorySelected: { backgroundColor: "#FF941A", borderColor: "#FF941A" },
+  categoryContent: { flexDirection: "row", alignItems: "center" },
+  categoryText: { fontSize: 12, fontWeight: "600", color: "#1C1C1C" },
+  categoryTextSelected: { color: "#fff" },
   countBadge: {
-    backgroundColor: "#1a73e8",
+    backgroundColor: "#FF941A",
     borderRadius: 10,
     paddingHorizontal: 5,
-    paddingVertical: 2,
     marginLeft: 4,
-    alignItems: "center",
-    justifyContent: "center",
   },
-  countText: { color: "#fff", fontSize: 11, fontWeight: "700" },
+  countText: { color: "#fff", fontSize: 10, fontWeight: "700" },
 
-  // Veg / Non-Veg Toggle
+  // Toggle
   toggleContainer: {
     flexDirection: "row",
-    justifyContent: "flex-start",
-    paddingHorizontal: 12,
-    marginBottom: 12,
+    justifyContent: "space-between",
+    margin: 8,
+    padding: 8,
+    backgroundColor: "#FFFFFF",
+    borderRadius: 8,
   },
+  toggleLabel: { fontSize: 14, fontWeight: "700" },
+  toggleButtons: { flexDirection: "row" },
   toggleBtn: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 18,
-    paddingVertical: 8,
-    borderRadius: 20,
+    width: 40,
+    height: 22,
+    borderRadius: 11,
     borderWidth: 1,
-    borderColor: "#ddd",
-    backgroundColor: "#f5f5f5",
-    marginRight: 10,
-  },
-  toggleSelected: {
-    backgroundColor: "#e0f2ff",
-    borderColor: "#1a73e8",
-  },
-  toggleText: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#555",
-    flexShrink: 1,
-  },
-  toggleTextSelected: { color: "#1a73e8" },
-
-  // Dish List
-  list: { padding: 12 },
-  notFoundContainer: {
-    flex: 1,
+    borderColor: "#ccc",
+    marginLeft: 8,
     justifyContent: "center",
-    alignItems: "center",
-    marginTop: 40,
+    alignItems: "flex-start",
+    backgroundColor: "#fff",
   },
-  notFound: { fontSize: 16, color: "#888", textAlign: "center" },
+  toggleCircle: {
+    width: 16,
+    height: 16,
+    borderRadius: 8,
+    backgroundColor: "#ccc",
+    marginLeft: 2,
+  },
+  toggleCircleActive: { backgroundColor: "#fff", marginLeft: 20 },
+
+  // Clear
+  clearContainer: { marginHorizontal: 8, marginBottom: 4 },
+  clearBtn: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: "#f5f5f5",
+    borderRadius: 8,
+    alignSelf: "flex-start",
+  },
+  clearText: { color: "#c62828", fontSize: 12, fontWeight: "600" },
+
+  // List
+  list: {
+    paddingHorizontal: 8,
+    paddingVertical: 12,
+    paddingBottom: 120, // ensures last item is not hidden by footer
+  },
+  notFoundContainer: { flex: 1, justifyContent: "center", alignItems: "center" },
+  notFound: { fontSize: 14, color: "#888" },
 
   // Footer
   footer: {
-    flexDirection: "column",
-    alignItems: "flex-start",
-    justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
+    position: "absolute",
+    bottom: 0,
+    width: "100%",
+    padding: 12,
     borderTopWidth: 1,
-    borderColor: "#1C1C1C33",
-    gap: 8,
+    borderColor: "#ddd",
     backgroundColor: "#fff",
   },
-  footerText: { fontSize: 15, fontWeight: "600", color: "#333" },
+  footerText: { fontSize: 16, fontWeight: "600", marginBottom: 6 },
   continueBtn: {
     backgroundColor: "#000",
-    paddingHorizontal: 145,
-    paddingVertical: 10,
-    borderRadius: 10,
+    paddingHorizontal: 149,
+    paddingVertical: 8,
+    borderRadius: 8,
+    alignSelf: "center",
   },
-  continueText: { color: "#FFFFFF", fontSize: 17, fontWeight: "700" },
+  continueText: { color: "#fff", fontSize: 17, fontWeight: "700" },
 });

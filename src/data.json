@@ -2,13 +2,19 @@
 {
 "categoryId": 1,
 "mealType": "MAIN COURSE",
-"type": "VEG",
-"description": "Paneer cubes in spicy onion gravy with onions and capsicum cubes.",
+"type": "NONVEG",
+"description": "Juicy chicken marinated in yogurt and aromatic spices, roasted in a traditional tandoor for a smoky flavor and charred perfection.",
+"ingredients": [
+    { "name": "Chicken", "quantity": "500 g" },
+    { "name": "Tomato", "quantity": "2 cups" },
+    { "name": "Butter", "quantity": "3 tbsp" },
+    { "name": "Cream", "quantity": "1 cup" }
+  ],
 "image": null,
 "category": {
 "id": 1,
 "name": "North Indian",
-"image": "https://storage.googleapis.com/chefkartimages/customer_app_assets/star_chef/north_indian.png",
+"image": "https://spicecravings.com/wp-content/uploads/2024/09/Air-Fryer-Tandoori-Legs-Featured-2.jpg",
 "isRecommendedForMealSuggestion": true
 },
 "dishType": "CURRY",
@@ -17,18 +23,33 @@
 "nameHi": "",
 "nameBn": "",
 "id": 1,
-"name": "Kadhai Paneer 1"
+"name": "Tandoori Chicken"
 },
 {
 "categoryId": 1,
 "mealType": "MAIN COURSE",
 "type": "VEG",
-"description": "Paneer cubes in spicy onion gravy with onions and capsicum cubes.",
+"description": "A rich and creamy North Indian lentil curry made with black lentils, butter, and fresh cream, slow-cooked to perfection with aromatic spices.",
+ "ingredients": [
+      { "name": "Whole Black Lentils (Sabut Urad Dal)", "quantity": "1 cup" },
+      { "name": "Red Kidney Beans (Rajma)", "quantity": "1/4 cup" },
+      { "name": "Butter", "quantity": "3 tbsp" },
+      { "name": "Fresh Cream", "quantity": "1/2 cup" },
+      { "name": "Onion (finely chopped)", "quantity": "1 large" },
+      { "name": "Tomato Puree", "quantity": "2 cups" },
+      { "name": "Ginger-Garlic Paste", "quantity": "1 tbsp" },
+      { "name": "Red Chili Powder", "quantity": "1 tsp" },
+      { "name": "Turmeric Powder", "quantity": "1/2 tsp" },
+      { "name": "Garam Masala", "quantity": "1 tsp" },
+      { "name": "Cumin Seeds", "quantity": "1 tsp" },
+      { "name": "Salt", "quantity": "to taste" },
+      { "name": "Water", "quantity": "4 cups" }
+    ],
 "image": null,
 "category": {
 "id": 1,
 "name": "North Indian",
-"image": "https://storage.googleapis.com/chefkartimages/customer_app_assets/star_chef/north_indian.png",
+"image": "https://www.vegrecipesofindia.com/wp-content/uploads/2015/01/dal-makhani-recipe-1.jpg",
 "isRecommendedForMealSuggestion": true
 },
 "dishType": "CURRY",
@@ -37,13 +58,27 @@
 "nameHi": "",
 "nameBn": "",
 "id": 2,
-"name": "Kadhai Paneer 2"
+"name": "Dal Makhni"
 },
 {
 "categoryId": 1,
 "mealType": "MAIN COURSE",
 "type": "NONVEG",
-"description": "Paneer cubes in spicy onion gravy with onions and capsicum cubes.",
+"description": "A rich and creamy North Indian curry made with marinated chicken simmered in a buttery tomato-based gravy.",
+"ingredients": [
+      { "name": "Chicken (boneless)", "quantity": "500 g" },
+      { "name": "Yogurt", "quantity": "1/2 cup" },
+      { "name": "Ginger-Garlic Paste", "quantity": "2 tbsp" },
+      { "name": "Red Chili Powder", "quantity": "1 tsp" },
+      { "name": "Turmeric Powder", "quantity": "1/2 tsp" },
+      { "name": "Garam Masala", "quantity": "1 tsp" },
+      { "name": "Butter", "quantity": "3 tbsp" },
+      { "name": "Onion (finely chopped)", "quantity": "1 large" },
+      { "name": "Tomato Puree", "quantity": "2 cups" },
+      { "name": "Fresh Cream", "quantity": "1/2 cup" },
+      { "name": "Kasuri Methi (dried fenugreek leaves)", "quantity": "1 tsp" },
+      { "name": "Salt", "quantity": "to taste" }
+    ],
 "image": null,
 "category": {
 "id": 1,
@@ -63,7 +98,18 @@
 "categoryId": 1,
 "mealType": "STARTERS",
 "type": "NONVEG",
-"description": "Paneer cubes in spicy onion gravy with onions and capsicum cubes.",
+"description": "A popular Indo-Chinese appetizer made from frenched chicken wings, marinated in spices, deep-fried till crispy, and served with a tangy sauce.",
+ "ingredients": [
+      { "name": "Chicken Wings (lollipop cut)", "quantity": "500 g" },
+      { "name": "Ginger-Garlic Paste", "quantity": "2 tbsp" },
+      { "name": "Red Chili Powder", "quantity": "1 tsp" },
+      { "name": "Soy Sauce", "quantity": "2 tbsp" },
+      { "name": "Cornflour", "quantity": "3 tbsp" },
+      { "name": "All-purpose Flour", "quantity": "2 tbsp" },
+      { "name": "Egg", "quantity": "1" },
+      { "name": "Salt", "quantity": "to taste" },
+      { "name": "Oil", "quantity": "for deep frying" }
+    ],
 "image": null,
 "category": {
 "id": 1,
@@ -77,7 +123,7 @@
 "nameHi": "",
 "nameBn": "",
 "id": 4,
-"name": "Indian STARTERS"
+"name": "Chicken Lolipop"
 },
 {
 "categoryId": 1,
