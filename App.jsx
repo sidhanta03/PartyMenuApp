@@ -27,7 +27,7 @@ const App = () => {
           <Stack.Screen
             name="Menus"
             component={MenuScreen}
-            options={{ title: "Menu" }}
+            options={{ headerShown: false }} 
           />
           <Stack.Screen name="Ingredient" component={IngredientScreen} />
         </Stack.Navigator>

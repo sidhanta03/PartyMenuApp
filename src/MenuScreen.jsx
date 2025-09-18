@@ -68,16 +68,27 @@ export default function MenuScreen({ navigation }) {
         {/* Search Bar */}
         <View style={styles.searchContainer}>
           <View style={styles.searchInputContainer}>
+            <TouchableOpacity
+              onPress={() => navigation.goBack()}
+              style={styles.backButton}
+            >
+              <Image
+                source={require("../src/img/back_arrow.png")}
+                style={styles.icon}
+              />
+            </TouchableOpacity>
             <TextInput
               style={styles.searchBox}
               placeholder="Search dish for your party......"
               value={searchQuery}
               onChangeText={setSearchQuery}
             />
-            <Image
-              source={{ uri: "https://via.placeholder.com/20" }}
-              style={styles.searchIcon}
-            />
+            <TouchableOpacity style={styles.searchButton}>
+              <Image
+                source={require("../src/img/search.png")}
+                style={styles.icon1}
+              />
+            </TouchableOpacity>
           </View>
         </View>
 
@@ -220,7 +231,6 @@ export default function MenuScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "#fff" },
   content: { flex: 1 },
-
   // Search
   searchContainer: {
     margin: 8,
@@ -237,9 +247,27 @@ const styles = StyleSheet.create({
     height: 48,
     paddingHorizontal: 8,
   },
-  searchBox: { flex: 1, fontSize: 14, paddingLeft: 8 },
-  searchIcon: { width: 20, height: 20, tintColor: "#999" },
-
+  backButton: {
+    padding: 8,
+  },
+  searchButton: {
+    padding: 8,
+  },
+  searchBox: {
+    flex: 1,
+    fontSize: 14,
+    paddingHorizontal: 4,
+  },
+  icon: {
+    width: 18,
+    height: 18,
+    resizeMode: "contain", 
+  },
+   icon1: {
+    width: 26,
+    height: 26,
+    resizeMode: "contain", 
+  },
   // Categories
   categoryContainer: { marginBottom: 4 },
   categoriesContent: { paddingHorizontal: 8 },
@@ -265,7 +293,6 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   countText: { color: "#fff", fontSize: 10, fontWeight: "700" },
-
   // Toggle
   toggleContainer: {
     flexDirection: "row",
@@ -296,7 +323,6 @@ const styles = StyleSheet.create({
     marginLeft: 2,
   },
   toggleCircleActive: { backgroundColor: "#fff", marginLeft: 20 },
-
   // Clear
   clearContainer: { marginHorizontal: 8, marginBottom: 4 },
   clearBtn: {
@@ -307,16 +333,14 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
   },
   clearText: { color: "#c62828", fontSize: 12, fontWeight: "600" },
-
   // List
   list: {
     paddingHorizontal: 8,
     paddingVertical: 12,
-    paddingBottom: 120, // ensures last item is not hidden by footer
+    paddingBottom: 120,
   },
   notFoundContainer: { flex: 1, justifyContent: "center", alignItems: "center" },
   notFound: { fontSize: 14, color: "#888" },
-
   // Footer
   footer: {
     position: "absolute",

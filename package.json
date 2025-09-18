@@ -19,7 +19,8 @@
     "react-native-screens": "^4.15.4",
     "react-native-segmented-control-tab": "^4.0.0",
     "react-native-svg": "^15.13.0",
-    "react-native-switch-selector": "^2.3.0"
+    "react-native-switch-selector": "^2.3.0",
+    "react-native-vector-icons": "^10.3.0"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",
